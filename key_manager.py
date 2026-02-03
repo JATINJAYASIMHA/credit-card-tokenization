@@ -1,0 +1,13 @@
+from cryptography.fernet import Fernet
+
+def generate_key():
+    key = Fernet.generate_key()
+    with open("secret.key", "wb") as f:
+        f.write(key)
+
+def load_key():
+    return open("secret.key", "rb").read()
+
+if __name__ == "__main__":
+    generate_key()
+    print("Encryption key generated successfully.")
